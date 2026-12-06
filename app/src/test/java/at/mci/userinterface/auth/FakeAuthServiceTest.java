@@ -25,6 +25,24 @@ public class FakeAuthServiceTest {
     }
 
     @Test
+    public void register_newMember_canLogInAfterwards() {
+        User user = service.register(" Lisa ", "Huber", "Lisa.Register@Example.at", "geheim123");
+        assertNotNull(user);
+        assertEquals("Lisa Huber", user.getName());
+        assertEquals("lisa.register@example.at", user.getEmail());
+
+        User loggedIn = service.login("lisa.register@example.at", "geheim123");
+        assertNotNull(loggedIn);
+        assertEquals(user.getMemberNumber(), loggedIn.getMemberNumber());
+        assertNotNull(service.login(user.getMemberNumber(), "geheim123"));
+    }
+
+    @Test
+    public void register_existingEmail_fails() {
+        assertNull(service.register("Max", "Zweiter", "MAX@huettenfreunde.at", "andersPW1"));
+    }
+
+    @Test
     public void login_wrongPasswordOrUnknownUser_fails() {
         assertNull(service.login("1001", "falsch123"));
         assertNull(service.login("1001", "HUETTE123"));
