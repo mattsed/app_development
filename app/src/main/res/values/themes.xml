@@ -1,0 +1,12 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme: light only, so the login card stays readable in dark mode -->
+    <style name="Base.Theme.UserInterface" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/bergauf_green</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/bergauf_green_light</item>
+        <item name="colorSecondary">@color/bergauf_green_dark</item>
+        <item name="android:windowBackground">@color/white</item>
+    </style>
+
+    <style name="Theme.UserInterface" parent="Base.Theme.UserInterface" />
+</resources>

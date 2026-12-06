@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- TV Bergauf brand colors (forest green like the hut shutters) -->
+    <color name="bergauf_green">#FF2E6B3F</color>
+    <color name="bergauf_green_dark">#FF1E4A2B</color>
+    <color name="bergauf_green_light">#FFDCEBDD</color>
+    <color name="text_primary">#FF1F1F1F</color>
+    <color name="text_secondary">#FF5F6368</color>
+    <color name="divider_grey">#FFBDBDBD</color>
+    <color name="card_background">#F2FFFFFF</color>
+</resources>

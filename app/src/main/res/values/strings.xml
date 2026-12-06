@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">TV Bergauf</string>
+
+    <!-- Login screen -->
+    <string name="cd_background_image">Hütte des TV Bergauf bei Bad Tölz</string>
+    <string name="cd_club_logo">Logo TV Bergauf</string>
+    <string name="club_name">TV Bergauf e.V.</string>
+    <string name="club_subtitle">Club &amp; Outdoor App</string>
+    <string name="login_title">Anmelden</string>
+    <string name="login_description">Melde dich mit deinen Mitgliedsdaten an.</string>
+    <string name="hint_email">E-Mail oder Mitgliedsnummer</string>
+    <string name="hint_password">Passwort</string>
+    <string name="remember_me">Angemeldet bleiben</string>
+    <string name="forgot_password">Passwort vergessen?</string>
+    <string name="btn_login">Anmelden</string>
+    <string name="or">oder</string>
+    <string name="btn_guest">Als Gast fortfahren</string>
+    <string name="no_account">Noch kein Mitglied?</string>
+    <string name="register_now">Jetzt registrieren</string>
+</resources>
