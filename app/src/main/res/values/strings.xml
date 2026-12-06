@@ -74,4 +74,61 @@
     <string name="tile_info_subtitle">Anreise, Öffnungszeiten und Ausstattung</string>
     <string name="tile_donate_title">Spenden</string>
     <string name="tile_donate_subtitle">Unterstütze den Erhalt der Hütte</string>
+
+    <!-- Hut reservation -->
+    <string name="cd_back">Zurück</string>
+    <string name="reservation_intro">Frag deinen Schlafplatz auf der Hütte an. Die Hüttenwirte bestätigen die Anfrage per E-Mail.</string>
+
+    <string name="price_hint_member">Matratzenlager · %1$d € pro Person und Nacht (Mitgliederpreis)</string>
+    <string name="price_hint_guest">Matratzenlager · %1$d € pro Person und Nacht (Mitglieder: %2$d €)</string>
+
+    <string name="reservation_section_dates">Zeitraum</string>
+    <string name="hint_dates">Anreise – Abreise</string>
+    <string name="reservation_pick_dates">Zeitraum wählen</string>
+    <string name="date_range">%1$s – %2$s</string>
+    <plurals name="free_places">
+        <item quantity="one">Noch %d Platz frei</item>
+        <item quantity="other">Noch %d Plätze frei</item>
+    </plurals>
+
+    <string name="reservation_section_guests">Personen</string>
+    <string name="guests_hint">Maximal %1$d Personen pro Anfrage</string>
+    <string name="cd_guests_minus">Eine Person weniger</string>
+    <string name="cd_guests_plus">Eine Person mehr</string>
+
+    <string name="reservation_section_responsible">Verantwortliche Person</string>
+    <string name="responsible_description">Bekommt die Bestätigung und ist auf der Hütte Ansprechperson für die Gruppe.</string>
+    <string name="hint_full_name">Vor- und Nachname</string>
+
+    <string name="total_price">Gesamtpreis</string>
+    <string name="price_euro">%1$d €</string>
+    <string name="price_none">– €</string>
+    <plurals name="nights">
+        <item quantity="one">%d Nacht</item>
+        <item quantity="other">%d Nächte</item>
+    </plurals>
+    <plurals name="persons">
+        <item quantity="one">%d Person</item>
+        <item quantity="other">%d Personen</item>
+    </plurals>
+    <string name="total_details">%1$s · %2$s</string>
+    <string name="total_details_no_dates">Bitte Zeitraum wählen</string>
+    <string name="btn_send_reservation">Anfrage senden</string>
+
+    <plurals name="free_places_too_few">
+        <item quantity="one">Nur noch %d Platz frei – bitte weniger Personen oder anderen Zeitraum wählen.</item>
+        <item quantity="other">Nur noch %d Plätze frei – bitte weniger Personen oder anderen Zeitraum wählen.</item>
+    </plurals>
+    <string name="availability_full">Ausgebucht – bitte anderen Zeitraum wählen.</string>
+
+    <string name="error_dates_empty">Bitte Anreise und Abreise wählen.</string>
+    <string name="error_dates_in_past">Die Anreise liegt in der Vergangenheit.</string>
+    <string name="error_dates_order">Die Abreise muss nach der Anreise liegen.</string>
+    <string name="error_dates_too_long">Maximal %1$d Nächte pro Anfrage.</string>
+    <string name="error_full_name_empty">Bitte Namen eingeben.</string>
+    <string name="error_not_enough_places">Für diesen Zeitraum sind nicht genug Plätze frei.</string>
+
+    <string name="reservation_success_title">Anfrage gesendet</string>
+    <string name="reservation_success_message">Reservierungsnummer: %1$s\n\nMatratzenlager\n%2$s\n%3$s\nVerantwortlich: %4$s\nGesamtpreis: %5$s\n\nDie Hüttenwirte melden sich per E-Mail bei %6$s.</string>
+    <string name="btn_back_to_home">Zur Startseite</string>
 </resources>

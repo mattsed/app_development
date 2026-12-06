@@ -29,7 +29,7 @@ import at.mci.userinterface.auth.User;
 
 /**
  * Start screen of the hut, shown after login, registration or "Als Gast fortfahren".
- * The five buttons have no function yet; they only show a "kommt bald" hint.
+ * Hüttenreservierung opens its screen; the other buttons only show a "kommt bald" hint.
  */
 public class HomeActivity extends AppCompatActivity {
 
@@ -74,15 +74,22 @@ public class HomeActivity extends AppCompatActivity {
         setUpTile(R.id.tileHiking, R.drawable.ic_hiking_boot, R.string.tile_hiking_title,
                 R.string.tile_hiking_subtitle, R.color.forest_light, R.color.forest_dark);
         setUpTile(R.id.tileReservation, R.drawable.ic_bed, R.string.tile_reservation_title,
-                R.string.tile_reservation_subtitle, R.color.wood_light, R.color.wood_dark);
+                R.string.tile_reservation_subtitle, R.color.wood_light, R.color.wood_dark)
+                .setOnClickListener(v -> startActivity(isGuest
+                        ? ReservationActivity.forGuest(this)
+                        : ReservationActivity.forMember(this, getIntent().getStringExtra(EXTRA_NAME),
+                                getIntent().getStringExtra(EXTRA_EMAIL))));
         setUpTile(R.id.tileInfo, R.drawable.ic_hut, R.string.tile_info_title,
                 R.string.tile_info_subtitle, R.color.lake_light, R.color.lake_dark);
         setUpTile(R.id.tileDonate, R.drawable.ic_heart, R.string.tile_donate_title,
                 R.string.tile_donate_subtitle, R.color.alpenrose_light, R.color.alpenrose_dark);
     }
 
-    /** Fills one of the five included tiles with its icon, texts and natural colour pair. */
-    private void setUpTile(@IdRes int tileId, @DrawableRes int icon, @StringRes int title,
+    /**
+     * Fills one of the five included tiles with its icon, texts and natural colour pair.
+     * By default a tap shows "kommt bald"; tiles with a screen replace the click listener.
+     */
+    private View setUpTile(@IdRes int tileId, @DrawableRes int icon, @StringRes int title,
                            @StringRes int subtitle, @ColorRes int lightColor, @ColorRes int darkColor) {
         View tile = findViewById(tileId);
         ImageView ivIcon = tile.findViewById(R.id.ivTileIcon);
@@ -96,6 +103,7 @@ public class HomeActivity extends AppCompatActivity {
         // No function yet: just tell the user what is coming.
         tile.setOnClickListener(v -> Snackbar.make(v,
                 getString(R.string.home_coming_soon, getString(title)), Snackbar.LENGTH_SHORT).show());
+        return tile;
     }
 
     /** Status bar above the logout button, navigation bar below the last tile. */
