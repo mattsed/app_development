@@ -17,4 +17,29 @@
     <string name="btn_guest">Als Gast fortfahren</string>
     <string name="no_account">Noch kein Mitglied?</string>
     <string name="register_now">Jetzt registrieren</string>
+
+    <!-- Login validation and feedback -->
+    <string name="error_identifier_empty">Bitte E-Mail oder Mitgliedsnummer eingeben.</string>
+    <string name="error_identifier_invalid">Keine gültige E-Mail-Adresse oder Mitgliedsnummer (4–8 Ziffern).</string>
+    <string name="error_password_empty">Bitte Passwort eingeben.</string>
+    <string name="error_password_short">Das Passwort hat mindestens %1$d Zeichen.</string>
+    <string name="error_login_failed">E-Mail/Mitgliedsnummer oder Passwort ist falsch.</string>
+    <string name="register_not_available">Die Registrierung kommt bald. Bis dahin wende dich bitte an den Verein.</string>
+
+    <!-- Forgot password dialog -->
+    <string name="forgot_password_title">Passwort zurücksetzen</string>
+    <string name="forgot_password_message">Gib die E-Mail-Adresse deines Mitgliedskontos ein. Wir schicken dir einen Link zum Zurücksetzen.</string>
+    <string name="hint_email_only">E-Mail-Adresse</string>
+    <string name="error_email_invalid">Bitte eine gültige E-Mail-Adresse eingeben.</string>
+    <string name="btn_send">Senden</string>
+    <string name="btn_cancel">Abbrechen</string>
+    <string name="forgot_password_sent">Falls ein Konto zu %1$s existiert, haben wir dir einen Link geschickt.</string>
+
+    <!-- Home screen (placeholder after login) -->
+    <string name="home_welcome">Willkommen, %1$s!</string>
+    <string name="home_guest_name">Gast</string>
+    <string name="home_member_info">Mitgliedsnummer %1$s · %2$s</string>
+    <string name="home_guest_info">Du bist als Gast unterwegs. Melde dich an, um alle Funktionen zu nutzen.</string>
+    <string name="btn_logout">Abmelden</string>
+    <string name="btn_to_login">Zur Anmeldung</string>
 </resources>
