@@ -56,11 +56,22 @@
     <string name="error_privacy_not_accepted">Bitte akzeptiere die Datenschutzerklärung.</string>
     <string name="register_success">Willkommen! Deine Mitgliedsnummer ist %1$s.</string>
 
-    <!-- Home screen (placeholder after login) -->
-    <string name="home_welcome">Willkommen, %1$s!</string>
+    <!-- Start screen of the hut -->
+    <string name="home_greeting">Hallo, %1$s!</string>
     <string name="home_guest_name">Gast</string>
-    <string name="home_member_info">Mitgliedsnummer %1$s · %2$s</string>
-    <string name="home_guest_info">Du bist als Gast unterwegs. Melde dich an, um alle Funktionen zu nutzen.</string>
+    <string name="home_section_title">Was möchtest du tun?</string>
     <string name="btn_logout">Abmelden</string>
     <string name="btn_to_login">Zur Anmeldung</string>
+    <string name="home_coming_soon">„%1$s“ kommt bald.</string>
+
+    <string name="tile_climbing_title">Klettermöglichkeiten</string>
+    <string name="tile_climbing_subtitle">Routen und Klettergärten rund um die Hütte</string>
+    <string name="tile_hiking_title">Wandermöglichkeiten</string>
+    <string name="tile_hiking_subtitle">Touren und Gipfel in der Umgebung</string>
+    <string name="tile_reservation_title">Hüttenreservierung</string>
+    <string name="tile_reservation_subtitle">Schlafplatz anfragen und buchen</string>
+    <string name="tile_info_title">Infos zur Hütte</string>
+    <string name="tile_info_subtitle">Anreise, Öffnungszeiten und Ausstattung</string>
+    <string name="tile_donate_title">Spenden</string>
+    <string name="tile_donate_subtitle">Unterstütze den Erhalt der Hütte</string>
 </resources>

@@ -1,0 +1,25 @@
+<!-- Climbing: D-shaped carabiner with open gate, drawn with strokes and tilted -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <group
+        android:pivotX="12"
+        android:pivotY="12.25"
+        android:rotation="30">
+        <!-- Frame: nose, small top bend, straight spine, wide bottom bend -->
+        <path
+            android:pathData="M14,8.5 V6 A3.5,3.5 0 0 0 7,6 V17 A5,5 0 0 0 17,17 V15.5"
+            android:strokeWidth="2.2"
+            android:strokeColor="#FF000000"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <!-- Gate, swung open towards the inside -->
+        <path
+            android:pathData="M17,15.5 L12.8,10.4"
+            android:strokeWidth="2.2"
+            android:strokeColor="#FF000000"
+            android:strokeLineCap="round" />
+    </group>
+</vector>

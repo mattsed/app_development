@@ -10,4 +10,21 @@
     <color name="text_secondary">#FF5F6368</color>
     <color name="divider_grey">#FFBDBDBD</color>
     <color name="card_background">#F2FFFFFF</color>
+
+    <!-- Start screen: warm off-white base, white tiles with a soft border -->
+    <color name="home_background">#FFF6F4EE</color>
+    <color name="tile_background">#FFFFFFFF</color>
+    <color name="tile_stroke">#FFE6E1D6</color>
+
+    <!-- Natural accent pairs per tile (light circle / dark icon) -->
+    <color name="rock_light">#FFE7E5DF</color>      <!-- Klettern: Fels -->
+    <color name="rock_dark">#FF5E5A52</color>
+    <color name="forest_light">#FFDCEBDD</color>    <!-- Wandern: Wald -->
+    <color name="forest_dark">#FF2E6B3F</color>
+    <color name="wood_light">#FFF1E6D6</color>      <!-- Reservierung: Holz -->
+    <color name="wood_dark">#FF8A5A2B</color>
+    <color name="lake_light">#FFDDE8EB</color>      <!-- Infos: Bergsee -->
+    <color name="lake_dark">#FF3F6873</color>
+    <color name="alpenrose_light">#FFF4E2DC</color> <!-- Spenden: Alpenrose -->
+    <color name="alpenrose_dark">#FFA2523C</color>
 </resources>

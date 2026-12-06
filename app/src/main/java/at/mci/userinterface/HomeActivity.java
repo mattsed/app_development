@@ -2,23 +2,34 @@ package at.mci.userinterface;
 
 import android.content.Context;
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.Button;
+import android.view.ViewGroup;
+import android.widget.ImageButton;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.ColorRes;
+import androidx.annotation.DrawableRes;
+import androidx.annotation.IdRes;
+import androidx.annotation.StringRes;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+
+import com.google.android.material.snackbar.Snackbar;
 
 import at.mci.userinterface.auth.SessionManager;
 import at.mci.userinterface.auth.User;
 
 /**
- * Placeholder start screen shown after login or "Als Gast fortfahren".
- * Will later be replaced by the real main screen of the app.
+ * Start screen of the hut, shown after login, registration or "Als Gast fortfahren".
+ * The five buttons have no function yet; they only show a "kommt bald" hint.
  */
 public class HomeActivity extends AppCompatActivity {
 
@@ -43,32 +54,73 @@ public class HomeActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_home);
-        // Insets go on the content only, so the background image still reaches behind the system bars.
-        View content = findViewById(R.id.llHomeContent);
-        int basePadding = content.getPaddingTop();
-        ViewCompat.setOnApplyWindowInsetsListener(content, (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(basePadding + systemBars.left, basePadding + systemBars.top,
-                    basePadding + systemBars.right, basePadding + systemBars.bottom);
+        // The photo reaches behind the status bar, so its icons must be white.
+        WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
+                .setAppearanceLightStatusBars(false);
+        applyInsets();
+
+        boolean isGuest = getIntent().getBooleanExtra(EXTRA_GUEST, false);
+
+        TextView tvGreeting = findViewById(R.id.tvGreeting);
+        String name = isGuest ? getString(R.string.home_guest_name) : firstName(getIntent().getStringExtra(EXTRA_NAME));
+        tvGreeting.setText(getString(R.string.home_greeting, name));
+
+        ImageButton btnLogout = findViewById(R.id.btnLogout);
+        btnLogout.setContentDescription(getString(isGuest ? R.string.btn_to_login : R.string.btn_logout));
+        btnLogout.setOnClickListener(v -> logout());
+
+        setUpTile(R.id.tileClimbing, R.drawable.ic_carabiner, R.string.tile_climbing_title,
+                R.string.tile_climbing_subtitle, R.color.rock_light, R.color.rock_dark);
+        setUpTile(R.id.tileHiking, R.drawable.ic_hiking_boot, R.string.tile_hiking_title,
+                R.string.tile_hiking_subtitle, R.color.forest_light, R.color.forest_dark);
+        setUpTile(R.id.tileReservation, R.drawable.ic_bed, R.string.tile_reservation_title,
+                R.string.tile_reservation_subtitle, R.color.wood_light, R.color.wood_dark);
+        setUpTile(R.id.tileInfo, R.drawable.ic_hut, R.string.tile_info_title,
+                R.string.tile_info_subtitle, R.color.lake_light, R.color.lake_dark);
+        setUpTile(R.id.tileDonate, R.drawable.ic_heart, R.string.tile_donate_title,
+                R.string.tile_donate_subtitle, R.color.alpenrose_light, R.color.alpenrose_dark);
+    }
+
+    /** Fills one of the five included tiles with its icon, texts and natural colour pair. */
+    private void setUpTile(@IdRes int tileId, @DrawableRes int icon, @StringRes int title,
+                           @StringRes int subtitle, @ColorRes int lightColor, @ColorRes int darkColor) {
+        View tile = findViewById(tileId);
+        ImageView ivIcon = tile.findViewById(R.id.ivTileIcon);
+        ivIcon.setImageResource(icon);
+        ivIcon.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(this, darkColor)));
+        tile.findViewById(R.id.flTileIcon).setBackgroundTintList(
+                ColorStateList.valueOf(ContextCompat.getColor(this, lightColor)));
+        ((TextView) tile.findViewById(R.id.tvTileTitle)).setText(title);
+        ((TextView) tile.findViewById(R.id.tvTileSubtitle)).setText(subtitle);
+
+        // No function yet: just tell the user what is coming.
+        tile.setOnClickListener(v -> Snackbar.make(v,
+                getString(R.string.home_coming_soon, getString(title)), Snackbar.LENGTH_SHORT).show());
+    }
+
+    /** Status bar above the logout button, navigation bar below the last tile. */
+    private void applyInsets() {
+        View btnLogout = findViewById(R.id.btnLogout);
+        View sheet = findViewById(R.id.llHomeSheet);
+        int logoutMarginTop = ((ViewGroup.MarginLayoutParams) btnLogout.getLayoutParams()).topMargin;
+        int sheetPaddingBottom = sheet.getPaddingBottom();
+
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.svHome), (v, insets) -> {
+            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) btnLogout.getLayoutParams();
+            lp.topMargin = logoutMarginTop + bars.top;
+            btnLogout.setLayoutParams(lp);
+            sheet.setPadding(sheet.getPaddingLeft(), sheet.getPaddingTop(),
+                    sheet.getPaddingRight(), sheetPaddingBottom + bars.bottom);
             return insets;
         });
+    }
 
-        TextView tvWelcome = findViewById(R.id.tvWelcome);
-        TextView tvUserInfo = findViewById(R.id.tvUserInfo);
-        Button btnLogout = findViewById(R.id.btnLogout);
-
-        Intent intent = getIntent();
-        if (intent.getBooleanExtra(EXTRA_GUEST, false)) {
-            tvWelcome.setText(getString(R.string.home_welcome, getString(R.string.home_guest_name)));
-            tvUserInfo.setText(R.string.home_guest_info);
-            btnLogout.setText(R.string.btn_to_login);
-        } else {
-            tvWelcome.setText(getString(R.string.home_welcome, intent.getStringExtra(EXTRA_NAME)));
-            tvUserInfo.setText(getString(R.string.home_member_info,
-                    intent.getStringExtra(EXTRA_MEMBER_NUMBER), intent.getStringExtra(EXTRA_EMAIL)));
+    private static String firstName(String fullName) {
+        if (fullName == null || fullName.trim().isEmpty()) {
+            return "";
         }
-
-        btnLogout.setOnClickListener(v -> logout());
+        return fullName.trim().split("\\s+")[0];
     }
 
     private void logout() {

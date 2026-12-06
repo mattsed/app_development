@@ -1,0 +1,14 @@
+<!-- Hiking: boot with lace slits and a lugged sole -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FF000000"
+        android:fillType="evenOdd"
+        android:pathData="M6,3 H11 V9 C11,10 12,11 14,11.5 L18,12.5 C20,13 21,14.5 21,16 V17 H4 V5 C4,3.9 4.9,3 6,3 Z M7.5,5.5 H10 V6.5 H7.5 Z M8,8 H10.5 V9 H8 Z" />
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M3.5,18.3 H21.5 V21 H19 V20 H17 V21 H14 V20 H12 V21 H9 V20 H7 V21 H3.5 Z" />
+</vector>
